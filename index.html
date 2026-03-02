@@ -1,0 +1,1075 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>継続収益型ビジネス診断ツール（10問）</title>
+  <style>
+    :root{
+      --bg1:#090602;
+      --bg2:#1a1207;
+      --text:#fff6e6;
+      --muted:#d9c7a3;
+      --accent:#d4af37;
+      --accent2:#f3d98b;
+      --line:#3a2a12;
+      --shadow: 0 20px 60px rgba(0,0,0,.45);
+      --radius: 18px;
+      --radius2: 26px;
+      --max: 980px;
+      --font: ui-sans-serif, system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:var(--font);
+      color:var(--text);
+      background:
+        radial-gradient(1200px 700px at 12% 10%, rgba(212,175,55,.18), transparent 55%),
+        radial-gradient(900px 600px at 88% 18%, rgba(243,217,139,.12), transparent 52%),
+        radial-gradient(1100px 700px at 50% 100%, rgba(184,134,11,.14), transparent 58%),
+        linear-gradient(160deg, var(--bg1), var(--bg2));
+      min-height:100vh;
+      overflow-x:hidden;
+    }
+
+    .wrap{
+      width: min(var(--max), 100%);
+      margin: 0 auto;
+      padding: 22px 18px 56px;
+    }
+
+    .topbar{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      justify-content:space-between;
+      margin-bottom: 18px;
+    }
+    .brand{
+      display:flex;
+      gap:10px;
+      align-items:center;
+    }
+    .logo{
+      width:38px;height:38px;border-radius:14px;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(243,217,139,.95), rgba(243,217,139,.0) 55%),
+        radial-gradient(circle at 70% 70%, rgba(212,175,55,.95), rgba(212,175,55,.0) 55%),
+        linear-gradient(145deg, rgba(255,255,255,.10), rgba(255,255,255,.02));
+      border:1px solid rgba(243,217,139,.22);
+      box-shadow: 0 12px 34px rgba(0,0,0,.35);
+    }
+    .brand h1{
+      font-size: 14px;
+      letter-spacing:.04em;
+      margin:0;
+      line-height:1.2;
+      opacity:.97;
+    }
+    .brand p{
+      margin:0;
+      font-size:12px;
+      color:var(--muted);
+    }
+
+    .modeToggle{
+      display:flex;
+      gap:8px;
+      padding:6px;
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(243,217,139,.14);
+      border-radius: 999px;
+      backdrop-filter: blur(12px);
+    }
+    .pill{
+      border:0;
+      padding:10px 12px;
+      border-radius: 999px;
+      cursor:pointer;
+      color:var(--text);
+      background: transparent;
+      font-weight:800;
+      font-size: 12px;
+      letter-spacing:.02em;
+      opacity:.85;
+      transition: .2s ease;
+      user-select:none;
+    }
+    .pill.active{
+      background: linear-gradient(135deg, rgba(212,175,55,.26), rgba(243,217,139,.18));
+      border:1px solid rgba(243,217,139,.18);
+      opacity:1;
+      box-shadow: 0 10px 25px rgba(0,0,0,.30);
+    }
+
+    .hero{
+      border-radius: var(--radius2);
+      background: linear-gradient(140deg, rgba(255,255,255,.08), rgba(255,255,255,.03));
+      border: 1px solid rgba(243,217,139,.16);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+    .hero::before{
+      content:"";
+      position:absolute; inset:-120px;
+      background:
+        radial-gradient(circle at 18% 28%, rgba(212,175,55,.18), transparent 46%),
+        radial-gradient(circle at 82% 22%, rgba(243,217,139,.14), transparent 46%),
+        radial-gradient(circle at 52% 84%, rgba(184,134,11,.14), transparent 48%);
+      filter: blur(2px);
+      pointer-events:none;
+    }
+    .heroInner{
+      position:relative;
+      padding: 22px 18px 18px;
+    }
+    .kicker{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding: 6px 10px;
+      border-radius:999px;
+      background: rgba(212,175,55,.12);
+      border:1px solid rgba(212,175,55,.26);
+      color:#ffe9b8;
+      font-size:12px;
+      font-weight:900;
+      letter-spacing:.04em;
+    }
+    .kicker .dot{
+      width:8px;height:8px;border-radius:999px;
+      background: var(--accent);
+      box-shadow: 0 0 0 6px rgba(212,175,55,.14);
+    }
+    .hero h2{
+      margin: 12px 0 8px;
+      font-size: 22px;
+      line-height: 1.25;
+      letter-spacing:.02em;
+    }
+    .hero p{
+      margin:0 0 14px;
+      color: var(--muted);
+      line-height:1.7;
+      font-size: 14px;
+    }
+
+    .card{
+      border-radius: var(--radius);
+      background: linear-gradient(160deg, rgba(15,10,3,.88), rgba(18,12,4,.72));
+      border:1px solid rgba(243,217,139,.12);
+      box-shadow: 0 16px 50px rgba(0,0,0,.34);
+      overflow:hidden;
+    }
+    .cardHd{
+      padding: 14px 14px 0;
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:12px;
+    }
+    .cardHd h3{
+      margin:0;
+      font-size: 14px;
+      letter-spacing:.03em;
+    }
+    .sub{
+      color: var(--muted);
+      font-size:12px;
+      margin:6px 0 0;
+      line-height:1.6;
+    }
+    .cardBd{ padding: 14px; }
+
+    .progressWrap{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      margin-top: 10px;
+    }
+    .progressBar{
+      height: 10px;
+      width: 100%;
+      border-radius:999px;
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(243,217,139,.10);
+      overflow:hidden;
+    }
+    .progressFill{
+      height:100%;
+      width:0%;
+      border-radius:999px;
+      background: linear-gradient(90deg, rgba(243,217,139,.95), rgba(212,175,55,.95));
+      box-shadow: 0 0 30px rgba(212,175,55,.14);
+      transition: width .35s ease;
+    }
+    .progressTxt{
+      min-width: 92px;
+      text-align:right;
+      font-size:12px;
+      color: var(--muted);
+      font-weight:900;
+      letter-spacing:.02em;
+    }
+
+    .qMeta{
+      font-size: 12px;
+      color: var(--muted);
+      margin: 0 0 10px;
+      line-height:1.6;
+    }
+    .choices{
+      display:grid;
+      gap:10px;
+      margin-top: 10px;
+    }
+    .choiceBtn{
+      width:100%;
+      text-align:left;
+      border-radius: 16px;
+      padding: 14px 12px;
+      border:1px solid rgba(243,217,139,.14);
+      background: rgba(255,255,255,.04);
+      color: var(--text);
+      cursor:pointer;
+      transition: .18s ease;
+      overflow:hidden;
+    }
+    .choiceBtn:hover{
+      transform: translateY(-1px);
+      background: rgba(255,255,255,.07);
+      border-color: rgba(243,217,139,.20);
+    }
+    .choiceBtn:active{ transform: translateY(0px) scale(.99); }
+
+    .choiceTop{
+      display:flex;
+      gap:10px;
+      align-items:center;
+    }
+    .badge{
+      width:28px;height:28px;border-radius:12px;
+      display:grid; place-items:center;
+      font-weight:1000;
+      letter-spacing:.03em;
+      background: rgba(243,217,139,.14);
+      border:1px solid rgba(243,217,139,.22);
+      color:#fff3d1;
+      flex: 0 0 auto;
+    }
+    .choiceBtn[data-key="B"] .badge{
+      background: rgba(212,175,55,.14);
+      border-color: rgba(212,175,55,.22);
+      color:#ffe7b3;
+    }
+    .choiceBtn[data-key="C"] .badge{
+      background: rgba(184,134,11,.16);
+      border-color: rgba(184,134,11,.22);
+      color:#ffe5a7;
+    }
+    .choiceText{
+      font-weight:900;
+      line-height:1.4;
+    }
+
+    .controls{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top: 14px;
+    }
+    .btn{
+      border:0;
+      cursor:pointer;
+      border-radius: 14px;
+      padding: 12px 14px;
+      color: var(--text);
+      font-weight:1000;
+      letter-spacing:.02em;
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(243,217,139,.14);
+      transition: .18s ease;
+      user-select:none;
+    }
+    .btn:hover{ transform: translateY(-1px); background: rgba(255,255,255,.08); }
+    .btn:active{ transform: translateY(0px) scale(.99); }
+    .btnPrimary{
+      background: linear-gradient(135deg, rgba(243,217,139,.24), rgba(212,175,55,.18));
+      border-color: rgba(243,217,139,.18);
+      box-shadow: 0 14px 30px rgba(0,0,0,.30);
+    }
+    .btnGhost{ background: transparent; }
+
+    .smallNote{
+      font-size:12px;
+      color: var(--muted);
+      line-height:1.6;
+      margin-top: 10px;
+    }
+
+    .resultTop{
+      display:flex;
+      gap:10px;
+      align-items:flex-start;
+      flex-wrap:wrap;
+    }
+    .resultBadge{
+      padding: 8px 10px;
+      border-radius: 999px;
+      font-weight:1000;
+      font-size:12px;
+      letter-spacing:.04em;
+      border: 1px solid rgba(243,217,139,.16);
+      background: rgba(255,255,255,.05);
+      color: #ffecc0;
+    }
+    .resultTitle{
+      margin: 0;
+      font-size: 20px;
+      line-height:1.25;
+      letter-spacing:.02em;
+    }
+    .resultLead{
+      margin: 8px 0 0;
+      color: var(--muted);
+      line-height:1.75;
+      font-size: 14px;
+    }
+
+    .section{
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 16px;
+      background: rgba(255,255,255,.04);
+      border:1px solid rgba(243,217,139,.10);
+    }
+    .section h4{
+      margin:0 0 8px;
+      font-size: 13px;
+      letter-spacing:.02em;
+    }
+    .bullets{
+      margin: 0;
+      padding-left: 18px;
+      color: var(--text);
+      line-height:1.7;
+      font-size: 14px;
+    }
+
+    .lockBox{
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 16px;
+      background: rgba(212,175,55,.10);
+      border:1px solid rgba(243,217,139,.18);
+      color:#ffecc0;
+      line-height:1.7;
+      font-size: 13px;
+      font-weight:900;
+    }
+
+    .codeWrap{
+      display:none;
+      margin-top: 16px;
+    }
+    .codeBox{
+      border-radius: var(--radius);
+      background: rgba(0,0,0,.28);
+      border:1px solid rgba(243,217,139,.12);
+      overflow:hidden;
+      box-shadow: var(--shadow);
+    }
+    .codeHead{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      padding: 10px 12px;
+      background: rgba(255,255,255,.05);
+      border-bottom: 1px solid rgba(243,217,139,.10);
+    }
+    .codeHead .hint{
+      font-size:12px;
+      color: var(--muted);
+      font-weight:900;
+      letter-spacing:.02em;
+    }
+    textarea{
+      width:100%;
+      min-height: 360px;
+      padding: 12px;
+      border:0;
+      outline:none;
+      resize: vertical;
+      background: transparent;
+      color: #fff1cf;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size: 12px;
+      line-height:1.6;
+      white-space: pre;
+      tab-size: 2;
+    }
+
+    .toast{
+      position: fixed;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      padding: 10px 12px;
+      border-radius: 999px;
+      background: rgba(15,10,3,.92);
+      border:1px solid rgba(243,217,139,.18);
+      color: var(--text);
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events:none;
+      transition: opacity .25s ease, transform .25s ease;
+      font-weight:900;
+      font-size: 12px;
+      letter-spacing:.02em;
+      backdrop-filter: blur(10px);
+    }
+    .toast.show{
+      opacity: 1;
+      transform: translateX(-50%) translateY(-4px);
+    }
+
+    .fadeIn{ animation: fadeIn .25s ease both; }
+    @keyframes fadeIn{
+      from{ opacity:0; transform: translateY(6px); }
+      to{ opacity:1; transform: translateY(0px); }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <h1>継続収益型ビジネス診断</h1>
+          <p>自由な未来に近づく、あなたの最適ルート</p>
+        </div>
+      </div>
+
+      <div class="modeToggle" role="tablist" aria-label="表示切り替え">
+        <button class="pill active" id="tabPreview" role="tab" aria-selected="true">プレビュー</button>
+        <button class="pill" id="tabHtml" role="tab" aria-selected="false">HTML表示</button>
+      </div>
+    </div>
+
+    <!-- PREVIEW -->
+    <div id="previewArea">
+      <div class="hero">
+        <div class="heroInner">
+          <div>
+            <div class="kicker"><span class="dot" aria-hidden="true"></span>10問でわかる</div>
+            <!-- ✅ 修正箇所：タイトル文言 -->
+            <h2>あなたに合う「自由な未来をつくる継続収益型ビジネス」診断</h2>
+            <p>
+              直感でOK。あなたの価値観に合う“継続収益型ビジネス”を提案します。<br />
+              ※回答に正解はありません。あなたの「自由の形」にフィットする道を見つけるための診断です。
+            </p>
+
+            <div class="controls">
+              <button class="btn btnPrimary" id="btnStart">診断をはじめる</button>
+            </div>
+
+            <div class="lockBox" id="lockNotice" style="display:none;"></div>
+          </div>
+
+          <div class="progressWrap" style="margin-top:14px;">
+            <div class="progressBar" aria-label="進捗">
+              <div class="progressFill" id="progressFill"></div>
+            </div>
+            <div class="progressTxt" id="progressTxt">0 / 10</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="height:16px"></div>
+
+      <div class="card fadeIn" id="mainCard">
+        <div class="cardHd">
+          <div>
+            <h3 id="cardTitle">まずは「診断をはじめる」を押してね</h3>
+            <p class="sub" id="cardSub">あなたの“自由の形”に合うルートを一緒に見つけます。</p>
+          </div>
+        </div>
+        <div class="cardBd" id="cardBody">
+          <p class="smallNote" style="margin:0;">
+            上のボタンからスタートできます。途中で戻ることもOK！（結果確定後は再診断できません）
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- HTML CODE VIEW -->
+    <div class="codeWrap" id="codeArea">
+      <div class="codeBox">
+        <div class="codeHead">
+          <div class="hint">このページのHTML（1ファイル完結）</div>
+          <div class="controls" style="margin:0;">
+            <button class="btn btnPrimary" id="btnCopy">コピー</button>
+          </div>
+        </div>
+        <textarea id="codeText" spellcheck="false"></textarea>
+      </div>
+      <p class="smallNote">
+        使い方：このHTMLを <b>index.html</b> として保存 → ブラウザで開くだけで動きます。
+        サーバーに置けばURLで配布できます。
+      </p>
+      <p class="smallNote">
+        「1回だけ」制限は <b>この端末・このブラウザ</b> に保存されます（localStorage）。完全に厳密にするにはサーバー側のトークン管理が必要です。
+      </p>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script>
+    // ----------------------------
+    // One-time guard (localStorage)
+    // ----------------------------
+    const STORAGE_KEY = "rightsQuiz_completed_v1";
+
+    function isCompleted(){
+      try { return localStorage.getItem(STORAGE_KEY) === "true"; }
+      catch(e){ return false; }
+    }
+    function markCompleted(){
+      try { localStorage.setItem(STORAGE_KEY, "true"); }
+      catch(e){ /* ignore */ }
+    }
+
+    // ----------------------------
+    // Questions
+    // ----------------------------
+    const questions = [
+      {
+        id: 1,
+        title: "初期資金についてどう考えますか？",
+        meta: "あなたのスタート地点を決める大事な質問です。",
+        choices: {
+          A: "数百万円以上でも投資できる",
+          B: "100万円前後なら検討できる",
+          C: "リスクを抑えて、小資本から未来を作りたい"
+        },
+        forceNetworkIfC: true
+      },
+      {
+        id: 2,
+        title: "人と関わることは？",
+        meta: "無理なく続くスタイルを選ぶのがコツ。",
+        choices: {
+          A: "必要最低限がいい",
+          B: "ビジネスとしてならOK",
+          C: "気の合う仲間と仕事がしたい"
+        }
+      },
+      {
+        id: 3,
+        title: "収益化までの時間は？",
+        meta: "短期より“続く形”が自由を作ります。",
+        choices: {
+          A: "数年かけて育ててもいい",
+          B: "1年以内には形にしたい",
+          C: "早めに収益の流れを作りたい"
+        }
+      },
+      {
+        id: 4,
+        title: "安定性と爆発力なら？",
+        meta: "価値観が結果を決めます。",
+        choices: {
+          A: "安定重視",
+          B: "バランス型",
+          C: "上限なしを狙いたい"
+        }
+      },
+      {
+        id: 5,
+        title: "自分の強みは？",
+        meta: "得意を伸ばす方が、最短で自由に近づきます。",
+        choices: {
+          A: "分析・計算",
+          B: "経営感覚",
+          C: "人間関係構築"
+        }
+      },
+      {
+        id: 6,
+        title: "休日の理想は？",
+        meta: "“自由な未来”の具体像を選んでね。",
+        choices: {
+          A: "何もしなくても家賃が入る",
+          B: "仕組みが回って売上が立つ",
+          C: "仲間から感謝されながら収益が入る"
+        }
+      },
+      {
+        id: 7,
+        title: "リスク許容度は？",
+        meta: "失敗しにくい始め方ほど、自由への到達が早くなります。",
+        choices: {
+          A: "自分次第で伸ばせるならOK",
+          B: "多少の挑戦はOK",
+          C: "低リスクが絶対条件"
+        }
+      },
+      {
+        id: 8,
+        title: "働き方の理想は？",
+        meta: "あなたが求める“自由の形”に近いものを選んでください。",
+        choices: {
+          A: "資産が働いてくれる",
+          B: "事業を持つ",
+          C: "少ない労力で大きな継続収入"
+        }
+      },
+      {
+        id: 9,
+        title: "数字管理は？",
+        meta: "得意・苦手がはっきり出やすいポイント。",
+        choices: {
+          A: "得意",
+          B: "普通",
+          C: "苦手"
+        }
+      },
+      {
+        id: 10,
+        title: "将来ほしいのは？",
+        meta: "あなたが欲しい“自由の形”を選ぼう。",
+        choices: {
+          A: "安定資産",
+          B: "オーナー感覚",
+          C: "人脈と無限収益"
+        }
+      }
+    ];
+
+    // ----------------------------
+    // Results
+    // ----------------------------
+    const results = {
+      realestate: {
+        key: "不動産投資",
+        emoji: "🏢",
+        badge: "安定資産構築タイプ",
+        lead: "あなたは「安定したキャッシュフロー」を土台にして、時間の自由を積み上げるタイプ。短期の派手さより、再現性の高い仕組みを好む傾向があります。",
+        expert: {
+          tendency: [
+            "感情よりも“数字と根拠”で意思決定しやすい",
+            "長期で積み上げる設計（3〜10年）を受け入れられる",
+            "安定収益を“土台”にして選択肢を増やしたい"
+          ],
+          why: [
+            "不動産は「資産×融資×運用設計」でストック収益を作るモデル。最初の設計精度が、自由度を左右します。",
+            "回答傾向が「安定性」「資産が働く感覚」に寄っており、運用の再現性が活きやすい組み合わせです。"
+          ],
+          focus: [
+            "物件選定：利回りだけでなく“空室率・修繕・出口（売却）”まで含めて設計",
+            "資金計画：返済比率・金利上昇・空室の耐性を持たせる",
+            "運用体制：管理会社の選定と入居対応を仕組み化し“手間を最小化”"
+          ],
+          caution: [
+            "初期の検証不足は、自由どころか“想定外の拘束”を生みやすい",
+            "投資判断を急ぐと、回復に時間がかかるケースがある"
+          ]
+        }
+      },
+      franchise: {
+        key: "フランチャイズオーナー型ビジネス",
+        emoji: "🏬",
+        badge: "事業オーナータイプ",
+        lead: "あなたは「勝ち筋がある型」を使って、オーナーとして自由を増やすタイプ。運営・改善・仕組み化で伸びやすい傾向です。",
+        expert: {
+          tendency: [
+            "ゼロから作るより“型”を使って成果を出すのが得意",
+            "意思決定と管理（数字・人・運営）に向いている",
+            "短〜中期（1〜3年）で事業を形にする発想がある"
+          ],
+          why: [
+            "フランチャイズは“ブランド・ノウハウ”を借りて、運営に集中できるモデルです。",
+            "回答が「オーナー感覚」「運営で伸ばす」方向に寄っており、改善による伸びしろが作りやすいです。"
+          ],
+          focus: [
+            "立地/商圏：モデルとの相性が最重要（ここがズレると全てがブレる）",
+            "人材：採用・育成・定着が回るほど、オーナーの自由が増える",
+            "収支：ロイヤリティ・固定費を織り込んだ“耐久設計”が必須"
+          ],
+          caution: [
+            "運営を人任せにしすぎると品質が落ち、結果として自由が遠のく",
+            "本部依存になりすぎると“自分の事業”として伸びづらい"
+          ]
+        }
+      },
+      network: {
+        key: "ネットワークビジネス",
+        emoji: "🌍",
+        badge: "組織拡張ストックタイプ",
+        lead: "あなたは「小資本から始めて、積み上げを継続収入に変える」タイプ。人とのつながりを味方にして、収益構造を大きくできる傾向があります。",
+        expert: {
+          tendency: [
+            "初期リスクを抑えながら、伸びしろを取りに行ける",
+            "一人で完結より“仲間・チーム”で成果を伸ばす方が合う",
+            "積み上げ型（継続）で成果が大きくなっていく構造を選べる"
+          ],
+          why: [
+            "小資本スタートが可能なため、固定費リスクを抑えたまま継続しやすい",
+            "組織構築により、自分の稼働だけに依存しない収益構造を作りやすい"
+          ],
+          focus: [
+            "商品理解：誰のどんな課題を解決するのか（価値提供の核）",
+            "再現性：誰でも同じ行動ができる“型”を整える",
+            "信頼構築：短期の成果より“長期で応援される動き”を選ぶ"
+          ],
+          caution: [
+            "成果が出るまでの“継続設計”がないと途中で止まりやすい",
+            "人間関係を雑に扱うと信用が落ちやすい（丁寧さが必須）"
+          ]
+        }
+      }
+    };
+
+    // ----------------------------
+    // State
+    // ----------------------------
+    let step = 0;
+    let answers = []; // {qId, key:'A'|'B'|'C'}
+
+    // ----------------------------
+    // Elements
+    // ----------------------------
+    const cardTitle = document.getElementById("cardTitle");
+    const cardSub = document.getElementById("cardSub");
+    const cardBody = document.getElementById("cardBody");
+
+    const progressFill = document.getElementById("progressFill");
+    const progressTxt = document.getElementById("progressTxt");
+
+    const btnStart = document.getElementById("btnStart");
+    const lockNotice = document.getElementById("lockNotice");
+
+    const tabPreview = document.getElementById("tabPreview");
+    const tabHtml = document.getElementById("tabHtml");
+    const previewArea = document.getElementById("previewArea");
+    const codeArea = document.getElementById("codeArea");
+    const codeText = document.getElementById("codeText");
+
+    const btnCopy = document.getElementById("btnCopy");
+    const toast = document.getElementById("toast");
+
+    // ----------------------------
+    // Helpers
+    // ----------------------------
+    function showToast(msg){
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(()=>toast.classList.remove("show"), 1400);
+    }
+
+    function updateProgress(){
+      const answeredCount = answers.length;
+      const pct = Math.min(100, Math.round((answeredCount / questions.length) * 100));
+      progressFill.style.width = pct + "%";
+      progressTxt.textContent = `${answeredCount} / ${questions.length}`;
+    }
+
+    function getAnswerFor(qId){
+      return answers.find(a => a.qId === qId);
+    }
+
+    function setAnswer(qId, key){
+      const existing = getAnswerFor(qId);
+      if(existing){
+        existing.key = key;
+      }else{
+        answers.push({qId, key});
+      }
+      answers.sort((a,b)=>a.qId-b.qId);
+      updateProgress();
+    }
+
+    function tallyABC(){
+      const tally = {A:0, B:0, C:0};
+      for(const a of answers){
+        if(tally[a.key] !== undefined) tally[a.key]++;
+      }
+      return tally;
+    }
+
+    function mapKeyToResult(key){
+      if(key === "A") return "realestate";
+      if(key === "B") return "franchise";
+      return "network";
+    }
+
+    function judgeResult(){
+      const q1 = getAnswerFor(1)?.key;
+      if(q1 === "C") return "network";
+
+      const tally = tallyABC();
+      const max = Math.max(tally.A, tally.B, tally.C);
+      const tied = Object.entries(tally).filter(([,v])=>v===max).map(([k])=>k);
+
+      if(tied.length === 1) return mapKeyToResult(tied[0]);
+
+      const priorityQs = [1,2,6];
+      for(const qId of priorityQs){
+        const k = getAnswerFor(qId)?.key;
+        if(k && tied.includes(k)) return mapKeyToResult(k);
+      }
+      return mapKeyToResult(tied[0] || "B");
+    }
+
+    function renderLocked(){
+      btnStart.style.display = "none";
+      lockNotice.style.display = "block";
+      lockNotice.innerHTML = `✅ この診断は「1回のみ」実行できます。<br>すでに回答済みのため、再診断はできません。`;
+
+      cardTitle.textContent = "この診断は1回のみです";
+      cardSub.textContent = "すでに回答済みのため、再度の実行はできません。";
+      cardBody.innerHTML = `
+        <p class="smallNote" style="margin:0;">
+          ※この制限は「この端末・このブラウザ」に保存されています（localStorage）。<br>
+          厳密な1回制限（全ユーザー共通）にする場合は、サーバー側でトークンを管理する方式が必要です。
+        </p>
+      `;
+      updateProgress();
+    }
+
+    function renderQuestion(index){
+      const q = questions[index];
+      const existing = getAnswerFor(q.id)?.key;
+
+      cardTitle.textContent = `Q${q.id}. ${q.title}`;
+      cardSub.textContent = q.meta || "直感でOK！";
+
+      const choicesHtml = Object.entries(q.choices).map(([key, text]) => {
+        const selected = existing === key ? `style="border-color: rgba(243,217,139,.30); background: rgba(255,255,255,.08);"` : "";
+        return `
+          <button class="choiceBtn" data-key="${key}" ${selected}>
+            <div class="choiceTop">
+              <div class="badge">${key}</div>
+              <div class="choiceText">${text}</div>
+            </div>
+          </button>
+        `;
+      }).join("");
+
+      cardBody.innerHTML = `
+        <div class="fadeIn">
+          <div class="qMeta">選択：A / B / C（どれが正しいではなく、どれが“あなたらしい”か）</div>
+          <div class="choices">${choicesHtml}</div>
+
+          <div class="controls">
+            <button class="btn btnGhost" id="btnBack" ${index===0 ? "disabled" : ""}>戻る</button>
+            <button class="btn btnPrimary" id="btnNext">次へ</button>
+          </div>
+        </div>
+      `;
+
+      cardBody.querySelectorAll(".choiceBtn").forEach(btn=>{
+        btn.addEventListener("click", ()=>{
+          const key = btn.getAttribute("data-key");
+          setAnswer(q.id, key);
+          renderQuestion(index);
+        });
+      });
+
+      const btnBack = cardBody.querySelector("#btnBack");
+      const btnNext = cardBody.querySelector("#btnNext");
+
+      if(btnBack){
+        btnBack.addEventListener("click", ()=>{
+          if(index>0){
+            step = index;
+            renderQuestion(index-1);
+          }
+        });
+      }
+
+      btnNext.addEventListener("click", ()=>{
+        const chosen = getAnswerFor(q.id)?.key;
+        if(!chosen){
+          showToast("A/B/Cを選んでね！");
+          return;
+        }
+        if(index < questions.length-1){
+          step = index + 2;
+          renderQuestion(index+1);
+        }else{
+          step = 11;
+          renderResultAndLock();
+        }
+      });
+    }
+
+    function renderResultAndLock(){
+      const resKey = judgeResult();
+      const r = results[resKey];
+      const expert = r.expert;
+
+      let closingMsg = "";
+      if(resKey !== "network"){
+        closingMsg = `
+          今回の診断結果で出たビジネスを成功させるためのロードマップを用意したPDFが欲しい方は、
+          公式LINEにて「<b>${r.key}</b>」とメッセージでいただければ情報をお渡しします。
+        `;
+      } else {
+        closingMsg = `
+          権利のような収入を最低限の初期投資で手に入れられるビジネスは、私もいろんなビジネス経験がありますが、
+          正直ネットワークビジネス以外にありません。僕自身もネットワークビジネスで収益を稼いでいます。<br><br>
+          今は時代も変わり、自分にあった会社・やり方は全然見つけられます。
+          公式LINEにて「<b>ネットワークビジネス</b>」とメッセージいただけましたら、
+          どういう環境であればあなたがこのビジネスを通して権利につなげられるのか、詳細を送ります。<br><br>
+          人生が変わる収益を作るきっかけにしてください。
+        `;
+      }
+
+      markCompleted();
+      btnStart.style.display = "none";
+      lockNotice.style.display = "block";
+      lockNotice.innerHTML = `✅ 診断結果が確定しました。<br>この診断は1回のみのため、再回答はできません。`;
+
+      cardTitle.textContent = `診断結果：${r.emoji} ${r.key}`;
+      cardSub.textContent = `あなたは「${r.badge}」`;
+
+      cardBody.innerHTML = `
+        <div class="fadeIn">
+          <div class="resultTop">
+            <div class="resultBadge">${r.badge}</div>
+            <div class="resultBadge">テーマ：自由な未来</div>
+          </div>
+
+          <h3 class="resultTitle" style="margin-top:10px;">${r.lead}</h3>
+          <p class="resultLead">
+            この診断は「続けやすさ」と「積み上がりやすさ」にフォーカスして、あなたの価値観を可視化しています。
+            自由な未来を最短で作るコツは、“相性のいい仕組み”を選び、迷いどころを最初から潰しておくことです。
+          </p>
+
+          <div class="section">
+            <h4>🔎 あなたの傾向（回答から読み取れること）</h4>
+            <ul class="bullets">
+              ${expert.tendency.map(x=>`<li>${x}</li>`).join("")}
+            </ul>
+          </div>
+
+          <div class="section">
+            <h4>🧠 なぜこの結果になるのか（判定の根拠）</h4>
+            <ul class="bullets">
+              ${expert.why.map(x=>`<li>${x}</li>`).join("")}
+            </ul>
+          </div>
+
+          <div class="section">
+            <h4>✅ 最短で成果に近づく“重要ポイント”</h4>
+            <ul class="bullets">
+              ${expert.focus.map(x=>`<li>${x}</li>`).join("")}
+            </ul>
+          </div>
+
+          <div class="section">
+            <h4>⚠️ ここだけは注意（失敗パターンの回避）</h4>
+            <ul class="bullets">
+              ${expert.caution.map(x=>`<li>${x}</li>`).join("")}
+            </ul>
+          </div>
+
+          <div class="section">
+            <h4>📩 次の一歩</h4>
+            <p class="smallNote" style="margin:0; font-size:13px; color:#ffecc0;">
+              ${closingMsg}
+            </p>
+          </div>
+
+          <p class="smallNote" style="margin-top:14px;">
+            ※この診断は「向き不向き」を可視化する設計です。最終的な実行は、生活状況・資金・時間・ストレス耐性に合わせて調整すると成功確率が上がります。
+          </p>
+        </div>
+      `;
+
+      updateProgress();
+    }
+
+    // ----------------------------
+    // Tab / HTML view
+    // ----------------------------
+    function setMode(mode){
+      if(mode === "preview"){
+        tabPreview.classList.add("active");
+        tabPreview.setAttribute("aria-selected","true");
+        tabHtml.classList.remove("active");
+        tabHtml.setAttribute("aria-selected","false");
+        previewArea.style.display = "block";
+        codeArea.style.display = "none";
+      }else{
+        tabHtml.classList.add("active");
+        tabHtml.setAttribute("aria-selected","true");
+        tabPreview.classList.remove("active");
+        tabPreview.setAttribute("aria-selected","false");
+        previewArea.style.display = "none";
+        codeArea.style.display = "block";
+      }
+    }
+
+    tabPreview.addEventListener("click", ()=>setMode("preview"));
+    tabHtml.addEventListener("click", ()=>setMode("html"));
+
+    btnCopy.addEventListener("click", async ()=>{
+      try{
+        await navigator.clipboard.writeText(codeText.value);
+        showToast("コピーしました！");
+      }catch(e){
+        showToast("コピーに失敗…（手動でコピーしてね）");
+      }
+    });
+
+    // ----------------------------
+    // Start
+    // ----------------------------
+    btnStart.addEventListener("click", ()=>{
+      if(isCompleted()){
+        renderLocked();
+        return;
+      }
+      if(step === 0){
+        step = 1;
+        renderQuestion(0);
+      }else{
+        const nextId = (answers.length + 1);
+        const idx = Math.min(questions.length-1, nextId-1);
+        renderQuestion(idx);
+      }
+    });
+
+    window.addEventListener("load", ()=>{
+      codeText.value = "<!doctype html>\\n" + document.documentElement.outerHTML;
+      updateProgress();
+
+      if(isCompleted()){
+        renderLocked();
+      }
+    });
+
+    // ----------------------------
+    // localStorage helpers
+    // ----------------------------
+    function isCompleted(){
+      try { return localStorage.getItem(STORAGE_KEY) === "true"; }
+      catch(e){ return false; }
+    }
+    function markCompleted(){
+      try { localStorage.setItem(STORAGE_KEY, "true"); }
+      catch(e){ /* ignore */ }
+    }
+  </script>
+</body>
+</html>
